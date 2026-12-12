@@ -79,7 +79,10 @@ export function resolveUsageCostDiscountMultiplier(context: UsageCostDiscountCon
   }
 
   const multiplier = context.total_cost / componentTotal
-  return Number.isFinite(multiplier) && multiplier >= 0 ? multiplier : 1
+  if (!Number.isFinite(multiplier) || multiplier < 0) {
+    return 1
+  }
+  return Math.abs(multiplier - 1) <= 1e-12 ? 1 : multiplier
 }
 
 export function calculateDiscountedUsageCost(
